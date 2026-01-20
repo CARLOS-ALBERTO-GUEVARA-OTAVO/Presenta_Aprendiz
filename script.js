@@ -26,9 +26,9 @@ function drawWheel() {
         // Dibujar sector (triángulo/arco)
         ctx.beginPath();
         ctx.fillStyle = sector.color;
-        ctx.moveTo(250, 250); // Centro del canvas (500x500)
-        ctx.arc(250, 250, 250, ang, ang + arc);
-        ctx.lineTo(250, 250);
+        ctx.moveTo(300, 300); // Nuevo Centro (600x600)
+        ctx.arc(300, 300, 300, ang, ang + arc); // Nuevo Radio 300
+        ctx.lineTo(300, 300);
         ctx.fill();
         
         // Borde blanco para separar sectores (Mejores estilos)
@@ -37,12 +37,20 @@ function drawWheel() {
         ctx.stroke();
         
         // Dibujar Texto
-        ctx.translate(250, 250);
+        ctx.translate(300, 300);
         ctx.rotate(ang + arc / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = "#fff";
-        ctx.font = "bold 14px Poppins"; // Letra ajustada para evitar cortes
-        ctx.fillText(sector.label, 210, 5); // Movido más al centro (antes 230)
+        
+        // Sombra para que se lea mejor en cualquier color
+        ctx.shadowColor = "rgba(0,0,0,0.5)";
+        ctx.shadowBlur = 4;
+        
+        ctx.font = "bold 20px Poppins"; // Letra más grande
+        ctx.fillText(sector.label, 270, 10); // Ajustado al nuevo radio
+        
+        // Resetear sombra para lo demás
+        ctx.shadowColor = "transparent";
         
         ctx.restore();
     });
@@ -133,3 +141,24 @@ document.querySelectorAll('.card').forEach(card => {
 // Inicializar
 drawWheel();
 leverControl.addEventListener('click', spin);
+
+// Efecto de desplazamiento suave (Smooth Scroll) para los enlaces del menú
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault(); // Evita el salto instantáneo
+
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+
+        if (targetSection) {
+            const headerOffset = 90; // Compensación para que el menú no tape el título
+            const elementPosition = targetSection.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth" // Esto hace que baje despacio y elegante
+            });
+        }
+    });
+});
