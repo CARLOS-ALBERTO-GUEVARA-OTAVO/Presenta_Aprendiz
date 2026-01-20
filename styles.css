@@ -1,0 +1,383 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Variables de color */
+:root {
+    --primary: #2c3e50; /* Azul oscuro */
+    --secondary: #3498db; /* Azul claro */
+    --accent: #e74c3c; /* Rojo acento */
+    --light: #f4f4f4;
+    --white: #ffffff;
+}
+
+/* Navegación */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://via.placeholder.com/1920x1080?text=Fondo+Corporativo') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--white);
+    padding: 10px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: #2980b9;
+}
+
+/* Utilidades */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background: var(--light);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    color: var(--primary);
+}
+
+/* Sección Liderazgo */
+.leadership-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.leader-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.leader-info h2 {
+    color: var(--secondary);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.leader-info h3 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+/* Sección Actividades (Cards) */
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+    cursor: pointer; /* Indica que se puede hacer clic */
+    position: relative; /* Para que z-index funcione en el highlight */
+}
+
+/* Estilos para la tarjeta expandida (Efecto Pantalla Completa) */
+.card.expanded {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) !important;
+    width: 90%;
+    max-width: 1000px;
+    height: auto;
+    max-height: 90vh;
+    z-index: 2000; /* Por encima de todo */
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    border: 2px solid var(--secondary);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Fondo oscuro cuando se expande una tarjeta */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 1500;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+.card.highlight-all {
+    box-shadow: 0 0 15px 5px var(--secondary);
+}
+
+.card.highlight-winner {
+    transform: scale(1.08);
+    box-shadow: 0 10px 30px var(--secondary);
+    z-index: 50;
+}
+
+.card ul {
+    text-align: left;
+    margin-top: 15px;
+    padding-left: 20px;
+    font-size: 0.9rem;
+}
+
+/* Sección de Evidencia */
+.evidence-section {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-left: 5px solid var(--primary);
+    text-align: left;
+    border-radius: 4px;
+}
+
+.evidence-section h4 {
+    font-size: 1rem;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.evidence-link {
+    color: var(--secondary);
+    font-weight: bold;
+    word-break: break-all; /* Para que las rutas largas no rompan el diseño */
+}
+
+/* Botón de cerrar (visible solo en expandido) */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #333;
+    display: none;
+}
+
+.card.expanded .close-btn {
+    display: block;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+/* Sección Ruleta */
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.roulette-wrapper {
+    position: relative;
+    width: 500px;
+    max-width: 100%;
+    text-align: center;
+    padding: 20px;
+    background: #e9ecef; /* Gris muy claro */
+    border-radius: 50%; /* Contenedor circular */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1), inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+#wheel {
+    width: 100%;
+    height: auto;
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.83, 0.67); /* Efecto de desaceleración */
+}
+
+.arrow {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; 
+    height: 0; 
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 30px solid var(--primary);
+    z-index: 10;
+}
+
+/* Estilos de la Palanca */
+.lever-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.lever-base {
+    width: 60px;
+    height: 100px;
+    background: #2c3e50;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    border: 2px solid #34495e;
+}
+
+.lever-stick {
+    width: 15px;
+    height: 80px;
+    background: #95a5a6;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+    transition: transform 0.3s ease-in-out;
+}
+
+.lever-knob {
+    width: 40px;
+    height: 40px;
+    background: #e74c3c;
+    border-radius: 50%;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 5px 5px rgba(0,0,0,0.2);
+}
+
+.lever-text {
+    margin-top: 10px;
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+/* Animación al halar */
+.lever-container.pulled .lever-stick {
+    transform: translateX(-50%) rotate(180deg); /* Baja la palanca */
+}
+
+/* Footer */
+footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsivo (Móvil) */
+@media (max-width: 768px) {
+    .game-container {
+        flex-direction: column;
+    }
+    
+    .leadership-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .nav-links {
+        display: none; /* En una versión más avanzada haríamos un menú hamburguesa */
+    }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividades Aprendiz SENA | BIOFIX</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fuente de Google Fonts para un look moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Barra de Navegación -->
+    <nav class="navbar">
+        <div class="logo">Portafolio SENA</div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#dinamica">Dinámica</a></li>
+            <li><a href="#actividades">Actividades</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Sección Dinámica (Ruleta) -->
+    <section id="dinamica" class="container section">
+        <h2 class="section-title">Dinámica Interactiva</h2>
+        <p style="text-align: center;">Gira la rueda para descubrir las áreas clave de mi desarrollo.</p>
+        
+        <div class="game-container">
+            <div class="roulette-wrapper">
+                <div class="arrow"></div>
+                <canvas id="wheel" width="500" height="500"></canvas>
+            </div>
+            <!-- Palanca Interactiva -->
+            <div class="lever-container" id="lever-control">
+                <div class="lever-base"><div class="lever-stick"><div class="lever-knob"></div></div></div>
+                <span class="lever-text">Hale</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fondo oscuro para el efecto de expansión -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Sección Perfil -->
+   
+
+    <!-- Sección de Actividades -->
+    <section id="actividades" class="bg-light section">
+        <div class="container">
+            <h2 class="section-title">Actividades Desarrolladas</h2>
+            <div class="activities-grid">
+                
+                <!-- 1. Capacitación -->
+                <div id="card-capacitacion" class="card" style="border-top: 5px solid #FF5733">
+                    <div class="card-icon">🎯</div>
+                    <h3>Capacitación y Sensibilización</h3>
+                    <button class="close-btn" onclick="closeCard()">×</button>
+                    <ul>
+                        <li>Presentaciones sobre ciberseguridad y protección de datos.</li>
+                        <li>Presentaciones sobre TIC aplicadas al sector ambiental y mercado de carbono.</li>
+                        <li>Diapositivas informativas sobre phishing.</li>
+                        <li>Borrador de infografía educativa sobre ciberseguridad.</li>
+                        <li>Informe sobre uso y configuración de HDMI.</li>
+                        <li>Informe de incidentes futuros y respuestas clasificadas.</li>
+                    </ul>
+                    <div class="evidence-section">
+                        <h4>📂 Ruta de Evidencia de la Actividad:</h4>
+                        <span class="evidence-link">C:/Usuarios/SENA/Documentos/Capacitaciones/ (Ejemplo)</span>
+                    </div>
+                </div>
+
+                <!-- 2. Desarrollo de Software -->
+                <div id="card-desarrollo" class="card" style="border-top: 5px solid #3498DB">
+                    <div class="card-icon">🖥️</div>
+                    <h3>Desarrollo de Software</h3>
+                    <button class="close-btn" onclick="closeCard()">×</button>
+                    <ul>
+                        <li>Levantamiento de requerimientos, diagramas de flujo y MER del Gestor Documental.</li>
+                        <li>Diseño de base de datos y desarrollo web del Gestor Documental.</li>
+                        <li>Propuesta de automatización con IA para correspondencia.</li>
+                        <li>Desarrollo integral del proyecto Soporte_Biofix (MER, BD, Módulos).</li>
+                        <li>Presentaciones de avances y documentación técnica de software.</li>
+                    </ul>
+                    <div class="evidence-section">
+                        <h4>📂 Ruta de Evidencia de la Actividad:</h4>
+                        <span class="evidence-link">C:/Proyectos/Soporte_Biofix/</span>
+                    </div>
+                </div>
+
+                <!-- 3. Gestión Documental -->
+                <div id="card-gestion" class="card" style="border-top: 5px solid #F1C40F">
+                    <div class="card-icon">🗂️</div>
+                    <h3>Gestión Documental</h3>
+                    <button class="close-btn" onclick="closeCard()">×</button>
+                    <ul>
+                        <li>Gestión, radicación y detección de dificultades en documentos.</li>
+                        <li>Inventario general y organización en Excel.</li>
+                        <li>Recolección y análisis de información documental.</li>
+                        <li>Web scraping para inventario y contabilidad en Google Drive.</li>
+                    </ul>
+                    <div class="evidence-section">
+                        <h4>📂 Ruta de Evidencia de la Actividad:</h4>
+                        <span class="evidence-link">Z:/Gestion_Documental/Inventarios/</span>
+                    </div>
+                </div>
+
+                <!-- 4. Soporte Técnico -->
+                <div id="card-soporte" class="card" style="border-top: 5px solid #9B59B6">
+                    <div class="card-icon">🧰</div>
+                    <h3>Soporte Técnico</h3>
+                    <button class="close-btn" onclick="closeCard()">×</button>
+                    <ul>
+                        <li>Inventario de hardware y reportes de estado de equipos.</li>
+                        <li>Reporte de periféricos (teclados, mouse) y mantenimiento.</li>
+                        <li>Manual de configuración de impresoras.</li>
+                        <li>Análisis y reporte de la página web actual de BIOFIX.</li>
+                    </ul>
+                    <div class="evidence-section">
+                        <h4>📂 Ruta de Evidencia de la Actividad:</h4>
+                        <span class="evidence-link">C:/Soporte/Reportes_Hardware/</span>
+                    </div>
+                </div>
+
+                <!-- 5. Seguridad Informática -->
+                <div id="card-seguridad" class="card" style="border-top: 5px solid #E74C3C">
+                    <div class="card-icon">🔐</div>
+                    <h3>Seguridad Informática</h3>
+                    <button class="close-btn" onclick="closeCard()">×</button>
+                    <ul>
+                        <li>Informes y presentaciones de ciberseguridad y phishing.</li>
+                        <li>Informe de instalación y licenciamiento Kaspersky.</li>
+                        <li>Gestión de incidentes y respuestas.</li>
+                        <li>Actualización de contraseñas de dominios corporativos.</li>
+                    </ul>
+                    <div class="evidence-section">
+                        <h4>📂 Ruta de Evidencia de la Actividad:</h4>
+                        <span class="evidence-link">S:/Seguridad/Informes/</span>
+                    </div>
+                </div>
+
+                <!-- 6. Administración -->
+                <div id="card-admin" class="card" style="border-top: 5px solid #2ECC71">
+                    <div class="card-icon">📧</div>
+                    <h3>Administración de Sistemas</h3>
+                    <button class="close-btn" onclick="closeCard()">×</button>
+                    <ul>
+                        <li>Migración y consolidación de correos institucionales.</li>
+                        <li>Centralización de cuentas corporativas.</li>
+                        <li>Actualización de nombres y dominios de correo.</li>
+                    </ul>
+                    <div class="evidence-section">
+                        <h4>📂 Ruta de Evidencia de la Actividad:</h4>
+                        <span class="evidence-link">Admin_Panel/Correos/Log_Migracion.txt</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer id="contacto">
+        <p>&copy; 2024 Aprendiz SENA - BIOFIX. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
