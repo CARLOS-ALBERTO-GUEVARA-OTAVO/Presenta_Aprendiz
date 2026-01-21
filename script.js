@@ -2,15 +2,17 @@ const canvas = document.getElementById('wheel');
 const ctx = canvas.getContext('2d');
 const leverControl = document.getElementById('lever-control');
 const overlay = document.getElementById('overlay');
+const winnerMessage = document.getElementById('winner-message');
+const winnerText = document.getElementById('winner-text');
 
 // Configuración de los sectores (Colores y IDs deben coincidir con tu HTML)
 const sectors = [
     { color: "#FF5733", label: "Capacitación", id: "card-capacitacion" },
-    { color: "#3498DB", label: "Desarrollo", id: "card-desarrollo" },
-    { color: "#F1C40F", label: "Gestión Doc", id: "card-gestion" },
-    { color: "#9B59B6", label: "Soporte", id: "card-soporte" },
-    { color: "#E74C3C", label: "Seguridad", id: "card-seguridad" },
-    { color: "#2ECC71", label: "Admin", id: "card-admin" },
+    { color: "#3498DB", label: "Desarrollo Soft.", id: "card-desarrollo" },
+    { color: "#F1C40F", label: "Gestión Documental", id: "card-gestion" },
+    { color: "#9B59B6", label: "Soporte Técnico", id: "card-soporte" },
+    { color: "#E74C3C", label: "Ciberseguridad", id: "card-seguridad" },
+    { color: "#2ECC71", label: "Administración", id: "card-admin" },
 ];
 
 const tot = sectors.length;
@@ -19,6 +21,30 @@ let currentAngle = 0; // Ángulo actual de rotación
 
 // Función para dibujar la ruleta
 function drawWheel() {
+    // Limpiar canvas
+    ctx.clearRect(0, 0, 600, 600);
+
+    // --- DIBUJAR BORDE EXTERIOR (EFECTO ORO LUJO) ---
+    const rimGradient = ctx.createLinearGradient(100, 100, 500, 500);
+    rimGradient.addColorStop(0, "#BF953F"); // Oro oscuro
+    rimGradient.addColorStop(0.25, "#FCF6BA"); // Oro claro
+    rimGradient.addColorStop(0.5, "#B38728"); // Oro medio
+    rimGradient.addColorStop(0.75, "#FBF5B7"); // Oro brillante
+    rimGradient.addColorStop(1, "#AA771C"); // Oro oscuro
+
+    ctx.beginPath();
+    ctx.arc(300, 300, 300, 0, 2 * Math.PI);
+    ctx.fillStyle = rimGradient; 
+    ctx.fill();
+
+    // Aro interior oscuro para contraste
+    ctx.beginPath();
+    ctx.arc(300, 300, 285, 0, 2 * Math.PI);
+    ctx.fillStyle = "#1a1a1a"; // Fondo casi negro para resaltar
+    ctx.fill();
+
+    // Dibujar sectores (un poco más pequeños para dejar ver el borde)
+    const wheelRadius = 280; // Reducimos un poco más el radio
     sectors.forEach((sector, i) => {
         const ang = arc * i;
         ctx.save();
@@ -26,34 +52,80 @@ function drawWheel() {
         // Dibujar sector (triángulo/arco)
         ctx.beginPath();
         ctx.fillStyle = sector.color;
-        ctx.moveTo(300, 300); // Nuevo Centro (600x600)
-        ctx.arc(300, 300, 300, ang, ang + arc); // Nuevo Radio 300
+        ctx.moveTo(300, 300); 
+        ctx.arc(300, 300, wheelRadius, ang, ang + arc); 
         ctx.lineTo(300, 300);
         ctx.fill();
         
         // Borde blanco para separar sectores (Mejores estilos)
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2; 
         ctx.strokeStyle = "#ffffff";
         ctx.stroke();
         
         // Dibujar Texto
         ctx.translate(300, 300);
         ctx.rotate(ang + arc / 2);
-        ctx.textAlign = "right";
+        ctx.textAlign = "right"; // Alineado a la derecha (hacia el borde)
         ctx.fillStyle = "#fff";
         
         // Sombra para que se lea mejor en cualquier color
         ctx.shadowColor = "rgba(0,0,0,0.5)";
-        ctx.shadowBlur = 4;
+        ctx.shadowBlur = 5;
         
-        ctx.font = "bold 20px Poppins"; // Letra más grande
-        ctx.fillText(sector.label, 270, 10); // Ajustado al nuevo radio
-        
-        // Resetear sombra para lo demás
-        ctx.shadowColor = "transparent";
+        // Ajustamos fuente y posición para que quepan los nombres largos
+        ctx.font = "bold 18px 'Poppins', sans-serif"; 
+        ctx.textBaseline = "middle"; // Centrado verticalmente perfecto
+        ctx.fillText(sector.label, wheelRadius - 40, 0); 
         
         ctx.restore();
     });
+
+    // --- DECORACIÓN: TORNILLOS EN EL BORDE ---
+    const totalBolts = 24;
+    const angleStep = (2 * Math.PI) / totalBolts;
+    for(let i = 0; i < totalBolts; i++){
+        const x = 300 + 292 * Math.cos(i * angleStep); 
+        const y = 300 + 292 * Math.sin(i * angleStep);
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, 2 * Math.PI);
+        ctx.fillStyle = "#555"; // Tornillos oscuros
+        ctx.fill();
+        ctx.strokeStyle = "#fff"; // Borde blanco al tornillo
+        ctx.lineWidth = 1;
+        ctx.stroke();
+    }
+
+    // --- DIBUJAR CENTRO DE LA RULETA (HUB PREMIUM) ---
+    // Sombra para dar efecto flotante al centro
+    ctx.shadowColor = "rgba(0,0,0,0.5)";
+    ctx.shadowBlur = 15;
+
+    // Gradiente del botón central (Oro)
+    const hubGradient = ctx.createRadialGradient(300, 300, 10, 300, 300, 60);
+    hubGradient.addColorStop(0, "#FCF6BA");
+    hubGradient.addColorStop(1, "#BF953F"); 
+
+    ctx.beginPath();
+    ctx.arc(300, 300, 60, 0, 2 * Math.PI);
+    ctx.fillStyle = hubGradient;
+    ctx.fill();
+    
+    // Anillo interno del hub
+    ctx.beginPath();
+    ctx.arc(300, 300, 50, 0, 2 * Math.PI);
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Resetear sombra
+    ctx.shadowBlur = 0;
+
+    // Texto central
+    ctx.fillStyle = "#2c3e50";
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("", 300, 300);
 }
 
 // Función para girar
@@ -95,24 +167,30 @@ function determineWinner(angle) {
     const allCards = document.querySelectorAll('.activities-grid .card');
     const targetCard = document.getElementById(winner.id);
     
-    // 1. Mostrar todos los items por unos segundos
-    allCards.forEach(card => card.classList.add('highlight-all'));
+    // 1. MOSTRAR MENSAJE FLOTANTE (POPUP)
+    if (winnerMessage && winnerText) {
+        winnerText.textContent = winner.label; // Poner nombre del ganador
+        winnerMessage.classList.add('show'); // Mostrar popup
+    }
 
-    // 2. Después de un tiempo, quitar el efecto y agrandar el ganador
+    // 2. Esperar 2 segundos leyendo el mensaje antes de bajar
     setTimeout(() => {
-        // Quitar el highlight de todas las tarjetas
-        allCards.forEach(card => card.classList.remove('highlight-all'));
+        // Ocultar mensaje flotante
+        if (winnerMessage) winnerMessage.classList.remove('show');
 
         // Si encontramos la tarjeta ganadora, la resaltamos y hacemos scroll
         if (targetCard) {
-            // 1. Activar fondo oscuro
-            overlay.classList.add('active');
-            
-            // 2. Expandir tarjeta a pantalla completa
-            targetCard.classList.add('expanded');
+            // 3. Bajar suavemente hasta la tarjeta seleccionada
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+
+            // 4. Esperar a que termine el scroll (1s) antes de expandir
+            setTimeout(() => {
+                overlay.classList.add('active');
+                targetCard.classList.add('expanded');
+            }, 1000);
         }
 
-    }, 1500); // El efecto "mostrar todos" dura 1.5 segundos
+    }, 2500); // Tiempo para leer el mensaje flotante (2.5s)
 }
 
 // Función para cerrar la tarjeta expandida

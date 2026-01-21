@@ -92,7 +92,7 @@ body {
 
 /* Utilidades */
 .container {
-    max-width: 1100px;
+    max-width: 1400px; /* Aumentamos el ancho para aprovechar pantallas grandes */
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -142,7 +142,7 @@ body {
 /* Sección Actividades (Cards) */
 .activities-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(3, 1fr); /* Forzamos exactamente 3 columnas */
     gap: 30px;
 }
 
@@ -155,6 +155,12 @@ body {
     transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
     cursor: pointer; /* Indica que se puede hacer clic */
     position: relative; /* Para que z-index funcione en el highlight */
+    
+    /* Flexbox para centrar contenido verticalmente en modo compacto */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 /* Estilos para la tarjeta expandida (Efecto Pantalla Completa) */
@@ -162,18 +168,42 @@ body {
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) !important;
-    width: 90%;
-    max-width: 1000px;
+    /* Eliminamos cualquier transición para evitar deslizamientos y usamos solo la animación */
+    transition: none; 
+    /* Usamos animación para que aparezca desde el centro */
+    animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    
+    width: 95vw; /* Usar ancho del viewport para aprovechar todo el espacio horizontal */
+    max-width: 1600px; /* Aumentar significativamente el ancho máximo */
     height: auto;
-    max-height: 90vh;
+    min-height: 60vh; /* Altura mínima para presencia */
+    max-height: 90vh; 
     z-index: 2000; /* Por encima de todo */
     overflow-y: auto;
     box-shadow: 0 25px 50px rgba(0,0,0,0.5);
     border: 2px solid var(--secondary);
+    
+    /* DISEÑO INTERNO MEJORADO (GRID) */
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 200px 1fr; /* Reducir columna icono para dar más espacio al contenido */
+    grid-template-rows: auto 1fr auto;
+    gap: 20px 40px;
+    padding: 40px;
+    text-align: left; /* Alinear texto a la izquierda para mejor lectura */
+    align-items: start;
+}
+
+/* Animación de entrada (Zoom desde el centro) */
+@keyframes zoomIn {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
 }
 
 /* Fondo oscuro cuando se expande una tarjeta */
@@ -205,21 +235,14 @@ body {
     z-index: 50;
 }
 
+/* Ocultar detalles en la vista normal para ahorrar espacio */
 .card ul {
-    text-align: left;
-    margin-top: 15px;
-    padding-left: 20px;
-    font-size: 0.9rem;
+    display: none;
 }
 
 /* Sección de Evidencia */
 .evidence-section {
-    margin-top: 20px;
-    padding: 15px;
-    background-color: #f8f9fa;
-    border-left: 5px solid var(--primary);
-    text-align: left;
-    border-radius: 4px;
+    display: none; /* Ocultar por defecto */
 }
 
 .evidence-section h4 {
@@ -229,9 +252,24 @@ body {
 }
 
 .evidence-link {
+    display: inline-block;
+    background-color: #fff;
+    border: 2px solid var(--secondary);
     color: var(--secondary);
-    font-weight: bold;
-    word-break: break-all; /* Para que las rutas largas no rompan el diseño */
+    padding: 10px 20px;
+    border-radius: 50px; /* Bordes redondeados estilo botón */
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.evidence-link:hover {
+    background-color: var(--secondary);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
 }
 
 /* Botón de cerrar (visible solo en expandido) */
@@ -249,6 +287,55 @@ body {
 
 .card.expanded .close-btn {
     display: block;
+}
+
+/* Ajustes específicos de los elementos cuando la tarjeta está expandida */
+.card.expanded .card-icon {
+    font-size: 8rem; /* Icono gigante */
+    grid-column: 1;
+    grid-row: 1 / 4; /* Ocupa toda la columna izquierda */
+    align-self: center;
+    justify-self: center;
+    margin-bottom: 0;
+    color: var(--secondary);
+}
+
+.card.expanded h3 {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 2.5rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+/* Mostrar detalles SOLO cuando está expandida */
+.card.expanded ul {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 1.1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Columnas dinámicas que llenan mejor el espacio */
+    gap: 15px 30px;
+    
+    /* Restaurar estilos de lista */
+    text-align: left;
+    padding-left: 20px;
+}
+
+.card.expanded .evidence-section {
+    display: block; /* Mostrar evidencia */
+    grid-column: 2;
+    grid-row: 3;
+    width: 100%;
+    
+    /* Restaurar estilos de evidencia */
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-left: 5px solid var(--primary);
+    text-align: left;
+    border-radius: 4px;
 }
 
 .card:hover {
@@ -271,32 +358,77 @@ body {
 
 .roulette-wrapper {
     position: relative;
-    width: 600px;
+    width: 550px; /* Un poco más compacta */
     max-width: 100%;
     text-align: center;
-    padding: 20px;
-    background: #e9ecef; /* Gris muy claro */
-    border-radius: 50%; /* Contenedor circular */
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1), inset 0 0 10px rgba(0,0,0,0.05);
+    padding: 15px;
+    /* Fondo oscuro para resaltar el oro */
+    background: #222;
+    border-radius: 50%;
+    /* Sombra y borde dorado */
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+    border: 10px solid #d4af37; /* Marco dorado */
+    margin: 20px auto;
 }
 
 #wheel {
     width: 100%;
     height: auto;
-    transition: transform 4s cubic-bezier(0.17, 0.67, 0.83, 0.67); /* Efecto de desaceleración */
+    /* La transición se maneja via JS o inline style, pero dejamos esto por si acaso */
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.1, 1); /* Curva más suave al final */
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); /* Sombra al disco giratorio */
 }
 
 .arrow {
     position: absolute;
-    top: -20px;
+    top: -30px; /* Ajustado para el nuevo diseño */
     left: 50%;
     transform: translateX(-50%);
     width: 0; 
     height: 0; 
-    border-left: 20px solid transparent;
-    border-right: 20px solid transparent;
-    border-top: 30px solid var(--primary);
-    z-index: 10;
+    /* Flecha blanca brillante */
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-top: 50px solid #fff; 
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+    z-index: 50;
+}
+
+/* Estilos del Mensaje Flotante (Popup) */
+.winner-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0); /* Oculto inicialmente */
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    z-index: 3000; /* Encima de todo */
+    text-align: center;
+    border: 5px solid var(--secondary);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none; /* Para no bloquear clics si se queda pegado */
+}
+
+.winner-message.show {
+    transform: translate(-50%, -50%) scale(1); /* Efecto Pop-up */
+}
+
+.winner-message h3 {
+    color: var(--primary);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.winner-message p {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 0;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
 }
 
 /* Estilos de la Palanca */
@@ -362,10 +494,29 @@ footer {
     padding: 20px;
 }
 
+/* Ajuste para Tablets y pantallas medianas */
+@media (max-width: 1200px) {
+    /* En pantallas medianas bajamos a 2 columnas */
+    .activities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card.expanded {
+        width: 98%;
+        grid-template-columns: 160px 1fr;
+        padding: 30px;
+    }
+}
+
 /* Responsivo (Móvil) */
 @media (max-width: 768px) {
     .game-container {
         flex-direction: column;
+    }
+
+    /* En móviles bajamos a 1 columna */
+    .activities-grid {
+        grid-template-columns: 1fr;
     }
     
     .leadership-grid {
@@ -379,5 +530,57 @@ footer {
     
     .nav-links {
         display: none; /* En una versión más avanzada haríamos un menú hamburguesa */
+    }
+    
+    /* Ajuste de la Ruleta para que quepa en pantalla vertical */
+    .roulette-wrapper {
+        width: 90vw; /* Usar el 90% del ancho de la pantalla */
+        max-width: 320px; /* Limitar tamaño máximo */
+        border-width: 8px; /* Borde más delgado para no ocupar espacio */
+        margin: 10px auto;
+    }
+
+    .arrow {
+        top: -20px; /* Ajustar posición de la flecha */
+        border-left-width: 15px;
+        border-right-width: 15px;
+        border-top-width: 30px; /* Flecha más pequeña */
+    }
+
+    .lever-container {
+        transform: scale(0.8); /* Hacer la palanca un poco más pequeña */
+    }
+
+    /* Ajuste del Grid expandido para móviles */
+    .card.expanded {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        padding: 20px;
+    }
+    .card.expanded .card-icon {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+    }
+    .card.expanded h3, .card.expanded ul, .card.expanded .evidence-section {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    .card.expanded h3 {
+        font-size: 1.5rem; /* Título más pequeño para que quepa */
+        text-align: center;
+    }
+    .card.expanded ul {
+        grid-template-columns: 1fr;
+    }
+
+    /* Ajuste del mensaje ganador para que no se salga */
+    .winner-message {
+        width: 90%;
+        padding: 20px;
+    }
+    .winner-message p {
+        font-size: 1.8rem;
     }
 }
