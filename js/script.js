@@ -240,3 +240,66 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+// --- EFECTO DE ESCRITURA (TYPEWRITER) PARA EL HERO ---
+document.addEventListener('DOMContentLoaded', () => {
+    const heroTitle = document.querySelector('.hero h1');
+    const heroDesc = document.querySelector('.hero p');
+    const heroBtn = document.querySelector('.hero .btn');
+    
+    if (heroTitle && heroDesc) {
+        // 1. Preparar elementos (Limpiar y ocultar)
+        heroTitle.innerHTML = ''; 
+        heroDesc.innerHTML = '';
+        if(heroBtn) heroBtn.style.opacity = '0'; // Ocultar botón inicialmente
+        if(heroBtn) heroBtn.style.transition = 'opacity 1s ease';
+
+        // Función para escribir texto progresivamente
+        const typeText = (element, text, speed) => {
+            return new Promise(resolve => {
+                let i = 0;
+                function type() {
+                    if (i < text.length) {
+                        // Usamos textNode para evitar problemas con HTML
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(type, speed);
+                    } else {
+                        resolve();
+                    }
+                }
+                type();
+            });
+        };
+
+        // Secuencia de animación
+        async function startTyping() {
+            // Parte 1: "Portafolio de "
+            await typeText(heroTitle, "Portafolio de ", 50);
+            
+            // Parte 2: "Evidencias" (con color azul)
+            const spanEvidencias = document.createElement('span');
+            spanEvidencias.style.color = 'var(--secondary)';
+            heroTitle.appendChild(spanEvidencias);
+            await typeText(spanEvidencias, "Evidencias", 100);
+            
+            // Parte 3: Salto de línea
+            heroTitle.appendChild(document.createElement('br'));
+            
+            // Parte 4: "BIOFIX" (con color rosa/rojo)
+            const spanBio = document.createElement('span');
+            spanBio.style.color = 'var(--accent)';
+            heroTitle.appendChild(spanBio);
+            await typeText(spanBio, "BIOFIX", 100);
+
+            // Parte 5: Descripción (más rápido)
+            await typeText(heroDesc, "Informe de actividades, logros y propuestas tecnológicas desarrolladas durante la etapa productiva.", 20);
+
+            // Parte 6: Aparecer el botón suavemente al final
+            if(heroBtn) heroBtn.style.opacity = '1';
+        }
+
+        // Iniciar efecto un poco después de cargar
+        setTimeout(startTyping, 500);
+    }
+});

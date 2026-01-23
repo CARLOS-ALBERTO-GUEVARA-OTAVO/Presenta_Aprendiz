@@ -1,0 +1,802 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #e2e8f0; /* Texto claro para fondo oscuro */
+    background-color: #090a0f; /* Fondo de respaldo */
+}
+
+/* Variables de color */
+:root {
+    --primary: #0f172a; /* Slate 900: Un tono oscuro más sofisticado */
+    --secondary: #3b82f6; /* Blue 500: Azul vibrante y moderno */
+    --accent: #f43f5e; /* Rose 500: Un rojo rosado más actual */
+    --light: #f8fafc; /* Slate 50: Fondo casi blanco pero con tono frío */
+    --white: #ffffff;
+    --text-color: #334155; /* Slate 700 para texto principal */
+}
+
+/* Navegación */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: rgba(15, 23, 42, 0.9); /* Fondo oscuro translúcido */
+    backdrop-filter: blur(12px); /* Efecto vidrio esmerilado */
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #3b82f6, #f43f5e); /* Degradado Azul a Rosa */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-weight: 500;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.nav-links a:hover {
+    color: var(--white);
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5); /* Brillo al pasar el mouse */
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh; /* Ocupa toda la pantalla para que la ruleta no se vea al inicio */
+    background: transparent; /* Quitamos el fondo gris para ver las estrellas */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+}
+
+/* Asegurar que todo dentro del contenedor del Hero esté perfectamente centrado */
+.hero .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: 5.5rem; /* Texto mucho más grande */
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.5rem; /* Descripción más grande y legible */
+    color: #94a3b8;
+    max-width: 600px;
+    margin-bottom: 2rem;
+    margin: 0 auto 2.5rem auto; /* IMPORTANTE: margin auto a los lados centra el bloque */
+}
+
+.btn {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--white);
+    padding: 10px 30px;
+    padding: 15px 50px; /* Botón más grande y cómodo */
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    transition: background 0.3s;
+    border-radius: 50px; /* Bordes totalmente redondeados (Píldora) */
+    margin-top: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); /* Brillo inicial */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animación con rebote suave */
+    position: relative;
+    z-index: 10;
+}
+
+.btn:hover {
+    background: #2980b9;
+    transform: translateY(-5px) scale(1.05); /* Se eleva y crece un poco */
+    box-shadow: 0 15px 30px rgba(59, 130, 246, 0.7); /* Sombra más intensa y difusa (Glow) */
+    background: var(--secondary);
+    color: #fff;
+}
+
+.btn:active {
+    transform: translateY(-2px) scale(0.98); /* Efecto de clic */
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+}
+
+/* Estilos Botón Excel */
+.excel-container {
+    text-align: center;
+    margin-bottom: 40px; /* Espacio para separar del grid */
+}
+
+.btn-excel {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    /* Gradiente Verde Esmeralda Moderno */
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    color: white;
+    padding: 14px 35px;
+    border-radius: 50px; /* Botón tipo píldora */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); /* Sombra verde difusa */
+    transition: all 0.3s ease;
+}
+
+.btn-excel:hover {
+    transform: translateY(-3px); /* Efecto de elevación */
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+}
+
+/* Utilidades */
+.container {
+    max-width: 1400px; /* Aumentamos el ancho para aprovechar pantallas grandes */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background: rgba(15, 23, 42, 0.6); /* Fondo oscuro semi-transparente */
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 40px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    color: var(--white); /* Título blanco para resaltar en el espacio */
+}
+
+/* Sección Liderazgo */
+.leadership-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.leader-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.leader-info h2 {
+    color: var(--secondary);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.leader-info h3 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+/* Sección Actividades (Cards) */
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Forzamos exactamente 3 columnas */
+    gap: 30px;
+}
+
+.card {
+    background: rgba(30, 41, 59, 0.7); /* Fondo oscuro para las cards */
+    color: var(--light);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+    cursor: pointer; /* Indica que se puede hacer clic */
+    position: relative; /* Para que z-index funcione en el highlight */
+    
+    /* Flexbox para centrar contenido verticalmente en modo compacto */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estilos para la tarjeta expandida (Efecto Pantalla Completa) */
+.card.expanded {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    /* Eliminamos cualquier transición para evitar deslizamientos y usamos solo la animación */
+    transition: none; 
+    /* Usamos animación para que aparezca desde el centro */
+    animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    background: #0f172a; /* Fondo sólido oscuro al expandir */
+    
+    width: 95vw; /* Usar ancho del viewport para aprovechar todo el espacio horizontal */
+    max-width: 1600px; /* Aumentar significativamente el ancho máximo */
+    height: auto;
+    min-height: 60vh; /* Altura mínima para presencia */
+    max-height: 90vh; 
+    z-index: 2000; /* Por encima de todo */
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    border: 2px solid var(--secondary);
+    
+    /* DISEÑO INTERNO MEJORADO (GRID) */
+    display: flex;
+    display: grid;
+    grid-template-columns: 200px 1fr; /* Reducir columna icono para dar más espacio al contenido */
+    grid-template-rows: auto 1fr auto;
+    gap: 20px 40px;
+    padding: 40px;
+    text-align: left; /* Alinear texto a la izquierda para mejor lectura */
+    align-items: start;
+}
+
+/* Animación de entrada (Zoom desde el centro) */
+@keyframes zoomIn {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Fondo oscuro cuando se expande una tarjeta */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 1500;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+.card.highlight-all {
+    box-shadow: 0 0 15px 5px var(--secondary);
+}
+
+.card.highlight-winner {
+    transform: scale(1.08);
+    box-shadow: 0 10px 30px var(--secondary);
+    z-index: 50;
+}
+
+/* Ocultar detalles en la vista normal para ahorrar espacio */
+.card ul {
+    display: none;
+}
+
+/* Sección de Evidencia */
+.evidence-section {
+    display: none; /* Ocultar por defecto */
+}
+
+.evidence-section h4 {
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 5px;
+}
+
+.evidence-link {
+    display: inline-block;
+    background-color: #fff;
+    border: 2px solid var(--secondary);
+    color: var(--secondary);
+    padding: 10px 20px;
+    border-radius: 50px; /* Bordes redondeados estilo botón */
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.evidence-link:hover {
+    background-color: var(--secondary);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Botón de cerrar (visible solo en expandido) */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--white);
+    display: none;
+}
+
+.card.expanded .close-btn {
+    display: block;
+}
+
+/* Ajustes específicos de los elementos cuando la tarjeta está expandida */
+.card.expanded .card-icon {
+    font-size: 8rem; /* Icono gigante */
+    grid-column: 1;
+    grid-row: 1 / 4; /* Ocupa toda la columna izquierda */
+    align-self: center;
+    justify-self: center;
+    margin-bottom: 0;
+    color: var(--secondary);
+}
+
+.card.expanded h3 {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 2.5rem;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+/* Mostrar detalles SOLO cuando está expandida */
+.card.expanded ul {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 1.1rem;
+    color: var(--light);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Columnas dinámicas que llenan mejor el espacio */
+    gap: 15px 30px;
+    
+    /* Restaurar estilos de lista */
+    text-align: left;
+    padding-left: 20px;
+}
+
+.card.expanded .evidence-section {
+    display: block; /* Mostrar evidencia */
+    grid-column: 2;
+    grid-row: 3;
+    width: 100%;
+    
+    /* Restaurar estilos de evidencia */
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-left: 5px solid var(--primary);
+    text-align: left;
+    border-radius: 4px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+/* Sección Ruleta */
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.roulette-wrapper {
+    position: relative;
+    width: 550px; /* Un poco más compacta */
+    max-width: 100%;
+    text-align: center;
+    padding: 15px;
+    /* Fondo oscuro para resaltar el oro */
+    background: #222;
+    border-radius: 50%;
+    /* Sombra y borde dorado */
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+    border: 10px solid #d4af37; /* Marco dorado */
+    margin: 20px auto;
+}
+
+#wheel {
+    width: 100%;
+    height: auto;
+    /* La transición se maneja via JS o inline style, pero dejamos esto por si acaso */
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.1, 1); /* Curva más suave al final */
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); /* Sombra al disco giratorio */
+}
+
+.arrow {
+    position: absolute;
+    top: -30px; /* Ajustado para el nuevo diseño */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; 
+    height: 0; 
+    /* Flecha blanca brillante */
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-top: 50px solid #fff; 
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+    z-index: 50;
+}
+
+/* Estilos del Mensaje Flotante (Popup) */
+.winner-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0); /* Oculto inicialmente */
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    z-index: 3000; /* Encima de todo */
+    text-align: center;
+    border: 5px solid var(--secondary);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none; /* Para no bloquear clics si se queda pegado */
+}
+
+.winner-message.show {
+    transform: translate(-50%, -50%) scale(1); /* Efecto Pop-up */
+}
+
+.winner-message h3 {
+    color: var(--primary);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.winner-message p {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 0;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+}
+
+/* Estilos de la Palanca */
+.lever-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.lever-base {
+    width: 60px;
+    height: 100px;
+    background: #2c3e50;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    border: 2px solid #34495e;
+}
+
+.lever-stick {
+    width: 15px;
+    height: 80px;
+    background: #95a5a6;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+    transition: transform 0.3s ease-in-out;
+}
+
+.lever-knob {
+    width: 40px;
+    height: 40px;
+    background: #e74c3c;
+    border-radius: 50%;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 5px 5px rgba(0,0,0,0.2);
+}
+
+.lever-text {
+    margin-top: 10px;
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+/* Animación al halar */
+.lever-container.pulled .lever-stick {
+    transform: translateX(-50%) rotate(180deg); /* Baja la palanca */
+}
+
+/* Footer */
+footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+}
+
+/* Ajuste para Tablets y pantallas medianas */
+@media (max-width: 1200px) {
+    /* En pantallas medianas bajamos a 2 columnas */
+    .activities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card.expanded {
+        width: 98%;
+        grid-template-columns: 160px 1fr;
+        padding: 30px;
+    }
+}
+
+/* Responsivo (Móvil) */
+@media (max-width: 768px) {
+    .game-container {
+        flex-direction: column;
+    }
+
+    /* En móviles bajamos a 1 columna */
+    .activities-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .leadership-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero h1 {
+        font-size: 3rem; /* Ajuste para móviles */
+    }
+    
+    .nav-links {
+        display: none; /* En una versión más avanzada haríamos un menú hamburguesa */
+    }
+    
+    /* Ajuste de la Ruleta para que quepa en pantalla vertical */
+    .roulette-wrapper {
+        width: 90vw; /* Usar el 90% del ancho de la pantalla */
+        max-width: 320px; /* Limitar tamaño máximo */
+        border-width: 8px; /* Borde más delgado para no ocupar espacio */
+        margin: 10px auto;
+    }
+
+    .arrow {
+        top: -20px; /* Ajustar posición de la flecha */
+        border-left-width: 15px;
+        border-right-width: 15px;
+        border-top-width: 30px; /* Flecha más pequeña */
+    }
+
+    .lever-container {
+        transform: scale(0.8); /* Hacer la palanca un poco más pequeña */
+    }
+
+    /* Ajuste del Grid expandido para móviles */
+    .card.expanded {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        padding: 20px;
+    }
+    .card.expanded .card-icon {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+    }
+    .card.expanded h3, .card.expanded ul, .card.expanded .evidence-section {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    .card.expanded h3 {
+        font-size: 1.5rem; /* Título más pequeño para que quepa */
+        text-align: center;
+    }
+    .card.expanded ul {
+        grid-template-columns: 1fr;
+    }
+
+    /* Ajuste del mensaje ganador para que no se salga */
+    .winner-message {
+        width: 90%;
+        padding: 20px;
+    }
+    .winner-message p {
+        font-size: 1.8rem;
+    }
+}
+
+/* Actualización del Body para el fondo general */
+
+/* --- CORRECCIÓN: Estilos para Proyectos (Imágenes Pequeñas) --- */
+
+.projects-grid {
+    display: flex; /* Usamos Flexbox para mejor distribución */
+    flex-wrap: wrap; /* Permite que bajen a la siguiente línea */
+    justify-content: center; /* CENTRA las tarjetas (ej: 3 arriba, 2 abajo centradas) */
+    gap: 50px; /* Más espacio entre tarjetas */
+    padding: 40px 0;
+    /* Quitamos fondos sólidos para ver el patrón del body */
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+.project-card {
+    /* Estilos basados en Uiverse.io adaptados */
+    position: relative;
+    border-radius: 14px;
+    z-index: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    /* Sombra oscura para encajar en el tema dark */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 5px; /* Espacio para que se vea el efecto del borde */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(30, 41, 59, 0.4); /* Fondo oscuro translúcido */
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* Contenedor interno con efecto vidrio (Glassmorphism) */
+.project-bg {
+    /* Hacemos el vidrio mucho más transparente para ver el blob */
+    background: rgba(15, 23, 42, 0.85); /* Fondo oscuro */
+    backdrop-filter: blur(15px); /* Menos blur para definir mejor la mancha */
+    border-radius: 10px;
+    overflow: hidden;
+    outline: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 2;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+}
+
+/* Animación del Blob (Mancha de color) */
+.project-blob {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    opacity: 1;
+    filter: blur(20px); /* Más difuminado para efecto glow */
+    animation: blob-bounce 5s infinite ease;
+}
+
+/* --- COLORES DIFERENTES PARA CADA PROYECTO --- */
+.project-card:nth-child(1) .project-blob { background-color: #ff0055; } /* Rosa Neón */
+.project-card:nth-child(2) .project-blob { background-color: #00ccff; } /* Azul Cyan */
+.project-card:nth-child(3) .project-blob { background-color: #ffcc00; } /* Amarillo */
+.project-card:nth-child(4) .project-blob { background-color: #00ff99; } /* Verde */
+.project-card:nth-child(5) .project-blob { background-color: #9900ff; } /* Violeta */
+
+@keyframes blob-bounce {
+  0% { transform: translate(-100%, -100%) translate3d(0, 0, 0); }
+  25% { transform: translate(-100%, -100%) translate3d(100%, 0, 0); }
+  50% { transform: translate(-100%, -100%) translate3d(100%, 100%, 0); }
+  75% { transform: translate(-100%, -100%) translate3d(0, 100%, 0); }
+  100% { transform: translate(-100%, -100%) translate3d(0, 0, 0); }
+}
+
+.project-header {
+    height: 150px; /* ALTURA FIJA: Esto evita que sean gigantes */
+    background: rgba(255, 255, 255, 0.05); /* Fondo sutil */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain; /* CLAVE: La imagen se encoge para caber en los 150px */
+}
+
+.project-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-content h3 {
+    font-size: 1.1rem;
+    color: var(--white); /* Título blanco */
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.tech-stack {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.comic-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--secondary);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 10;
+}

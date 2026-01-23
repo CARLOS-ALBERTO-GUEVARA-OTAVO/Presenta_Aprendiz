@@ -16,25 +16,45 @@
     <meta property="og:description" content="Visualización interactiva de actividades: Desarrollo, Soporte y Gestión.">
     <meta property="og:image" content="https://via.placeholder.com/1200x630?text=Portafolio+SENA">
     
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles_fondo.css">
+    <link rel="stylesheet" href="styles/projects.css">
     
     <!-- Fuentes Google Fonts Optimizadas -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Devicon: Iconos de lenguajes de programación -->
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 </head>
 <body>
 
-    <!-- Barra de Navegación -->
+    <!-- Fondo de Estrellas Animado -->
+    <div class="star-container">
+        <div id="stars"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+    </div>
+
     <nav class="navbar">
-        <div class="logo">Portafolio Aprendiz SENA</div>
+        <div class="logo">Aprendiz SENA</div>
         <ul class="nav-links">
            
             <li><a href="#dinamica">Dinámica</a></li>
             <li><a href="#actividades">Actividades</a></li>
+            <li><a href="#proyectos">Otros Desarrollos</a></li>
         </ul>
     </nav>
 
+    <!-- Sección Hero (Encabezado Principal) -->
+    <header class="hero">
+        <div class="container">
+            <h1>Portafolio de <span style="color: var(--secondary);">Evidencias</span> <br> <span style="color: var(--accent);">BIOFIX</span></h1>
+            <p>Informe de actividades, logros y propuestas tecnológicas desarrolladas durante la etapa productiva.</p>
+            <a href="#dinamica" class="btn">Comenzar...</a>
+        </div>
+    </header>
 
     <!-- Sección Dinámica (Ruleta) -->
     <section id="dinamica" class="container section">
@@ -89,7 +109,7 @@
                     </ul>
                     <div class="evidence-section">
                         <h4>📂 Ruta de Evidencia de la Actividad:</h4>
-                        <a href="https://drive.google.com/drive/folders/1Dgl9JnD69uHFKHh-by3ayLbJgF604Xu-?usp=drive_link" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
+                        <a href="https://drive.google.com/drive/folders/15MZXzYLUva-6jMiaWyezGqk4iFxSCaVi?usp=sharing" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
                     </div>
                 </div>
 
@@ -107,7 +127,7 @@
                     </ul>
                     <div class="evidence-section">
                         <h4>📂 Ruta de Evidencia de la Actividad:</h4>
-                        <a href="https://drive.google.com/drive/folders/1Q0czgrW29A23wk7Fe5W5glu7doF1CCNP?usp=drive_link" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
+                        <a href="https://drive.google.com/drive/folders/16Pia0SYrEqlgHA2SeANSFVF-re8Q7tsr?usp=sharing" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
                     </div>
                 </div>
 
@@ -124,7 +144,7 @@
                     </ul>
                     <div class="evidence-section">
                         <h4>📂 Ruta de Evidencia de la Actividad:</h4>
-                        <a href="https://drive.google.com/drive/folders/17nKVD3kaKSWcMuZuEol-WyiQqXQUjCK9?usp=drive_link" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
+                        <a href="https://drive.google.com/drive/folders/1IkzMpUNvt9149KZCiXcoxEKE3mFtzaie?usp=sharing" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
                     </div>
                 </div>
 
@@ -141,7 +161,7 @@
                     </ul>
                     <div class="evidence-section">
                         <h4>📂 Ruta de Evidencia de la Actividad:</h4>
-                        <a href="https://drive.google.com/drive/folders/1RvEgIEF25FMBqonZQlPIqoikuWDtFsIp?usp=drive_link" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
+                        <a href="https://drive.google.com/drive/folders/1mOlwsKqgcwSE4vC3B_9fQCmIgJfnHJB_?usp=sharing" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
                     </div>
                 </div>
 
@@ -158,7 +178,7 @@
                     </ul>
                     <div class="evidence-section">
                         <h4>📂 Ruta de Evidencia de la Actividad:</h4>
-                        <a href="https://drive.google.com/drive/folders/1tvJwDJSYptfyhGNjD2ie_xDuzcJ65QcJ?usp=drive_link" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
+                        <a href="https://drive.google.com/drive/folders/13vTK12_Ls3NbZOkx0rjhBouWM58hwBkz?usp=sharing" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
                     </div>
                 </div>
 
@@ -174,9 +194,221 @@
                     </ul>
                     <div class="evidence-section">
                         <h4>📂 Ruta de Evidencia de la Actividad:</h4>
-                        <a href="https://drive.google.com/drive/folders/1IXSPb-1pBYPSNFVYxNrHFcBykPqYvYIR?usp=drive_link" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
+                        <a href="https://drive.google.com/drive/folders/16EObyVHJm2d7EYCQ5wC1rsrev1q3jB0v?usp=sharing" target="_blank" class="evidence-link">Ver Carpeta en Drive ↗</a>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Otros Desarrollos de Software -->
+    <section id="proyectos" class="section">
+        <div class="container">
+            <h2 class="section-title">Proyectos & Soluciones</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 50px auto; color: #cbd5e1; font-size: 1.1rem; line-height: 1.8;">
+                Desarrollos que demuestran capacidad de ejecución y valor técnico. <br>
+                Soluciones adaptables diseñadas para optimizar procesos y responder a los retos de <span style="color: var(--secondary); font-weight: 600;">BIOFIX</span>.
+            </p>
+
+            <!-- Contenedor en Cuadrícula (Grid) -->
+            <div class="projects-grid">
+                
+                <!-- Proyecto 1: Flotaxa AGC -->
+                <div class="project-flip-card">
+                    <div class="project-flip-content">
+                        <!-- Lado Visible (Cover) -->
+                        <div class="project-flip-back">
+                            <div class="project-flip-back-content">
+                                <img src="img/proyecto_web.png" alt="Flotaxa">
+                                <strong style="font-size: 1.2rem;">Flotaxa AGC</strong>
+                                <span style="font-size: 0.8rem; color: #94a3b8;">Gestión de Documentación Vehicular</span>
+                                <div style="margin-top: 10px; font-size: 0.8rem; color: var(--secondary);">Pasa el mouse &rarr;</div>
+                            </div>
+                        </div>
+                        <!-- Lado Oculto (Detalles) -->
+                        <div class="project-flip-front">
+                            <div class="project-flip-img-bg">
+                                <div class="project-flip-circle"></div>
+                                <div class="project-flip-circle" id="right"></div>
+                                <div class="project-flip-circle" id="bottom"></div>
+                            </div>
+                            <div class="project-flip-front-content">
+                                <small class="badge">Web App</small>
+                                <div class="project-flip-description">
+                                    <div class="project-flip-title">Flotaxa AGC</div>
+                                    <p>Control de documentación vehicular, recordatorios de SOAT y consulta de multas.</p>
+                                    <div class="tech-label">⚡ Tech Stack</div>
+                                    <div class="project-flip-footer">
+                                        <i class="devicon-php-plain" title="PHP"></i>
+                                        <i class="devicon-html5-plain" title="HTML5"></i>
+                                        <i class="devicon-css3-plain" title="CSS3"></i>
+                                        <i class="devicon-javascript-plain" title="JavaScript"></i>
+                                        <i class="devicon-tailwindcss-original" title="Tailwind CSS"></i>
+                                        <i class="devicon-bootstrap-plain" title="Bootstrap"></i>
+                                        <i class="devicon-mysql-plain" title="MySQL"></i>
+                                    </div>
+                                    <button class="project-details-btn" data-id="flotaxa">Saber Más +</button>
+                                    <!-- PEGA AQUÍ TU URL DE FLOTAXA -->
+                                    <a href="https://flotaxagc.com/" target="_blank" class="project-visit-btn">Visitar Sitio 🌐</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2: Soporte Biofix -->
+                <div class="project-flip-card">
+                    <div class="project-flip-content">
+                        <div class="project-flip-back">
+                            <div class="project-flip-back-content">
+                                <img src="img/Proyecto1.2.png" alt="Soporte">
+                                <strong style="font-size: 1.2rem;">Soporte Biofix</strong>
+                                <span style="font-size: 0.8rem; color: #94a3b8;">Sistema de Tickets</span>
+                                <div style="margin-top: 10px; font-size: 0.8rem; color: var(--secondary);">Pasa el mouse &rarr;</div>
+                            </div>
+                        </div>
+                        <div class="project-flip-front">
+                            <div class="project-flip-img-bg">
+                                <div class="project-flip-circle"></div>
+                                <div class="project-flip-circle" id="right"></div>
+                                <div class="project-flip-circle" id="bottom"></div>
+                            </div>
+                            <div class="project-flip-front-content">
+                                <small class="badge">Sistema Web</small>
+                                <div class="project-flip-description">
+                                    <div class="project-flip-title">Soporte Biofix</div>
+                                    <p>Gestión de incidencias, asignación a técnicos y seguimiento de casos.</p>
+                                    <div class="tech-label">⚡ Tech Stack</div>
+                                    <div class="project-flip-footer">
+                                        <i class="devicon-php-plain" title="PHP"></i>
+                                        <i class="devicon-html5-plain" title="HTML5"></i>
+                                        <i class="devicon-css3-plain" title="CSS3"></i>
+                                        <i class="devicon-javascript-plain" title="JavaScript"></i>
+                                        <i class="devicon-tailwindcss-original" title="Tailwind CSS"></i>
+                                        <i class="devicon-bootstrap-plain" title="Bootstrap"></i>
+                                        <i class="devicon-mysql-plain" title="MySQL"></i>
+                                    </div>
+                                    <button class="project-details-btn" data-id="soporte">Saber Más +</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3: Gestor Documental Biofix -->
+                <div class="project-flip-card">
+                    <div class="project-flip-content">
+                        <div class="project-flip-back">
+                            <div class="project-flip-back-content">
+                                <img src="img/Proyecto2.png" alt="API">
+                                <strong style="font-size: 1.2rem;">Gestor Documental</strong>
+                                <span style="font-size: 0.8rem; color: #94a3b8;">API REST Backend</span>
+                                <div style="margin-top: 10px; font-size: 0.8rem; color: var(--secondary);">Pasa el mouse &rarr;</div>
+                            </div>
+                        </div>
+                        <div class="project-flip-front">
+                            <div class="project-flip-img-bg">
+                                <div class="project-flip-circle"></div>
+                                <div class="project-flip-circle" id="right"></div>
+                                <div class="project-flip-circle" id="bottom"></div>
+                            </div>
+                            <div class="project-flip-front-content">
+                                <small class="badge">Backend API</small>
+                                <div class="project-flip-description">
+                                    <div class="project-flip-title">Gestor Documental</div>
+                                    <p>Carga, organización y búsqueda segura de archivos con control de permisos.</p>
+                                    <div class="tech-label">⚡ Tech Stack</div>
+                                    <div class="project-flip-footer">
+                                        <i class="devicon-php-plain" title="PHP"></i>
+                                        <i class="devicon-html5-plain" title="HTML5"></i>
+                                        <i class="devicon-css3-plain" title="CSS3"></i>
+                                        <i class="devicon-javascript-plain" title="JavaScript"></i>
+                                        <i class="devicon-tailwindcss-original" title="Tailwind CSS"></i>
+                                        <i class="devicon-bootstrap-plain" title="Bootstrap"></i>
+                                        <i class="devicon-mysql-plain" title="MySQL"></i>
+                                    </div>
+                                    <button class="project-details-btn" data-id="gestor">Saber Más +</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 4: CLI Préstamo de Herramientas -->
+                <div class="project-flip-card">
+                    <div class="project-flip-content">
+                        <div class="project-flip-back">
+                            <div class="project-flip-back-content">
+                                <img src="img/Proyecto4.png" alt="CLI">
+                                <strong style="font-size: 1.2rem;">Inventario CLI</strong>
+                                <span style="font-size: 0.8rem; color: #94a3b8;">Consola de Comandos</span>
+                                <div style="margin-top: 10px; font-size: 0.8rem; color: var(--secondary);">Pasa el mouse &rarr;</div>
+                            </div>
+                        </div>
+                        <div class="project-flip-front">
+                            <div class="project-flip-img-bg">
+                                <div class="project-flip-circle"></div>
+                                <div class="project-flip-circle" id="right"></div>
+                                <div class="project-flip-circle" id="bottom"></div>
+                            </div>
+                            <div class="project-flip-front-content">
+                                <small class="badge">CLI App</small>
+                                <div class="project-flip-description">
+                                    <div class="project-flip-title">Control Herramientas</div>
+                                    <p>Registro, préstamo y devolución de herramientas desde la terminal.</p>
+                                    <div class="tech-label">⚡ Tech Stack</div>
+                                    <div class="project-flip-footer">
+                                        <i class="devicon-php-plain" title="PHP"></i>
+                                        <i class="devicon-html5-plain" title="HTML5"></i>
+                                        <i class="devicon-css3-plain" title="CSS3"></i>
+                                        <i class="devicon-bootstrap-plain" title="Bootstrap"></i>
+                                        <i class="devicon-mysql-plain" title="MySQL"></i>
+                                    </div>
+                                    <button class="project-details-btn" data-id="herramientas">Saber Más +</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 5: NextWave Tec -->
+                <div class="project-flip-card">
+                    <div class="project-flip-content">
+                        <div class="project-flip-back">
+                            <div class="project-flip-back-content">
+                                <img src="img/proyecto3.png" alt="NextWave">
+                                <strong style="font-size: 1.2rem;">NextWave Tec</strong>
+                                <span style="font-size: 0.8rem; color: #94a3b8;">Sitio Web SPA</span>
+                                <div style="margin-top: 10px; font-size: 0.8rem; color: var(--secondary);">Pasa el mouse &rarr;</div>
+                            </div>
+                        </div>
+                        <div class="project-flip-front">
+                            <div class="project-flip-img-bg">
+                                <div class="project-flip-circle"></div>
+                                <div class="project-flip-circle" id="right"></div>
+                                <div class="project-flip-circle" id="bottom"></div>
+                            </div>
+                            <div class="project-flip-front-content">
+                                <small class="badge">Frontend</small>
+                                <div class="project-flip-description">
+                                    <div class="project-flip-title">NextWave Tec</div>
+                                    <p>Experiencia inmersiva con WebGL, animaciones scroll y diseño responsivo.</p>
+                                    <div class="tech-label">⚡ Tech Stack</div>
+                                    <div class="project-flip-footer">
+                                        <i class="devicon-react-original" title="React.js"></i>
+                                        <i class="devicon-tailwindcss-original" title="Tailwind CSS"></i>
+                                        <i class="devicon-css3-plain" title="CSS3"></i>
+                                        <i class="devicon-bootstrap-plain" title="Bootstrap"></i>
+                                    </div>
+                                    <button class="project-details-btn" data-id="nextwave">Saber Más +</button>
+                                    <!-- PEGA AQUÍ TU URL DE NEXTWAVE -->
+                                    <a href="https://nextwave-tech.netlify.app/" target="_blank" class="project-visit-btn">Visitar Sitio 🌐</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -192,6 +424,32 @@
         <p id="winner-text">Nombre del Módulo</p>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Modal de Proyectos (Actualizado con Carrusel) -->
+    <div id="project-modal" class="project-modal">
+        <button class="project-modal-close" onclick="closeProjectModal()">×</button>
+        
+        <div class="modal-content-scroll">
+            <!-- Carrusel de Imágenes -->
+            <div class="carousel-container">
+                <div class="carousel-track" id="carousel-track">
+                    <!-- Las imágenes se inyectan aquí con JS -->
+                </div>
+                <button class="carousel-btn prev" id="carousel-prev">&#10094;</button>
+                <button class="carousel-btn next" id="carousel-next">&#10095;</button>
+                <button class="carousel-btn fullscreen" id="carousel-fullscreen" title="Pantalla Completa">⛶</button>
+                <div class="carousel-indicators" id="carousel-indicators"></div>
+            </div>
+
+            <div class="modal-text-content">
+                <h2 id="modal-title" style="color: var(--secondary);">Título del Proyecto</h2>
+                <h4 id="modal-subtitle" style="color: #94a3b8; margin-bottom: 15px;">Subtítulo</h4>
+                <p id="modal-desc" style="color: #e2e8f0; font-size: 1.1rem;">Descripción detallada...</p>
+                <div id="modal-tech" style="margin-top: 20px; font-size: 2rem; display: flex; gap: 15px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/projects.js"></script>
 </body>
 </html>

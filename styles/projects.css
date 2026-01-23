@@ -1,0 +1,418 @@
+/* --- ESTILOS EXCLUSIVOS PARA PROYECTOS (FLIP CARDS) --- */
+/* Renombramos las clases para NO afectar a la sección de Actividades (.card) */
+
+.project-flip-card {
+  overflow: visible;
+  width: 420px; /* Aumentamos el ancho para aprovechar espacio */
+  height: 550px; /* Aumentamos la altura para que quepa todo cómodamente */
+  perspective: 1000px;
+}
+
+.project-flip-content {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0px 0px 20px 1px rgba(0,0,0,0.5);
+  border-radius: 15px;
+  position: relative; /* IMPORTANTE: Esto evita que la tarjeta se "vaya para abajo" al girar */
+}
+
+.project-flip-front, .project-flip-back {
+  background-color: #0f172a; /* Color oscuro del tema */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: z-index 0.6s; /* Suaviza el cambio de prioridad */
+}
+
+/* --- LADO VISIBLE INICIALMENTE (COVER) --- */
+.project-flip-back {
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  z-index: 2; /* Por defecto está arriba */
+}
+
+.project-flip-back::before {
+  position: absolute;
+  content: ' ';
+  display: block;
+  width: 160px;
+  height: 160%;
+  /* Gradiente Azul y Rosa para tu tema */
+  background: linear-gradient(90deg, transparent, #3b82f6, #f43f5e, #3b82f6, transparent);
+  animation: rotation_481 5000ms infinite linear;
+}
+
+.project-flip-back-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 98%;
+  height: 98%;
+  background-color: #0f172a;
+  border-radius: 13px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  text-align: center;
+  z-index: 5;
+}
+
+/* Estilo para las imágenes grandes en la parte trasera */
+.project-flip-back-content img {
+  width: 320px; /* Imagen aún más grande */
+  height: 320px;
+  object-fit: contain;
+  margin-bottom: 25px; /* Más espacio debajo de la imagen */
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4)); /* Sombra para que resalte */
+}
+
+.project-flip-card:hover .project-flip-content {
+  transform: rotateY(180deg);
+}
+
+/* --- SOLUCIÓN AL PROBLEMA DE LOS BOTONES --- */
+/* Cuando se hace hover, invertimos los papeles: el frente pasa a ser el principal */
+.project-flip-card:hover .project-flip-front {
+  z-index: 10;
+}
+
+/* Y el reverso (portada) se va al fondo para no estorbar el clic */
+.project-flip-card:hover .project-flip-back {
+  z-index: 0;
+}
+
+@keyframes rotation_481 {
+  0% { transform: rotateZ(0deg); }
+  100% { transform: rotateZ(360deg); }
+}
+
+/* --- LADO OCULTO (DETALLES) --- */
+.project-flip-front {
+  transform: rotateY(180deg) translateZ(1px); /* translateZ asegura que visualmente quede al frente */
+  color: white;
+  z-index: 1; /* Por defecto está abajo */
+}
+
+.project-flip-front .project-flip-front-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 20; /* IMPORTANTE: Mayor que el back (5) para que el botón funcione */
+}
+
+.project-flip-front-content .badge {
+  background-color: rgba(59, 130, 246, 0.3);
+  padding: 5px 12px;
+  border-radius: 10px;
+  backdrop-filter: blur(2px);
+  width: fit-content;
+  font-weight: bold;
+  font-size: 0.8rem;
+  border: 1px solid #3b82f6;
+}
+
+.project-flip-description {
+  box-shadow: 0px 0px 10px 5px rgba(0,0,0,0.5);
+  width: 100%;
+  height: 100%; /* Ocupar todo el alto disponible */
+  padding: 30px; /* Mucho más espacio interno (padding) */
+  background-color: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(5px);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-flip-title {
+  font-size: 2rem; /* Título grande y llamativo */
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Estilo para el párrafo de descripción */
+.project-flip-description p {
+  font-size: 1.1rem; /* Texto de lectura cómodo */
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+/* Etiqueta para indicar qué son los iconos */
+.tech-label {
+  font-size: 1rem;
+  color: var(--secondary);
+  margin: 10px 0;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+  width: 100%;
+}
+
+.project-flip-footer {
+  color: #94a3b8;
+  font-size: 2.2rem; /* Iconos grandes y visibles */
+  display: flex;
+  gap: 15px; 
+  flex-wrap: wrap; /* ¡ESTO ES LA CLAVE! Permite que los iconos bajen si no caben */
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Fondo con círculos animados */
+.project-flip-img-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.project-flip-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: #3b82f6; /* Azul */
+  position: relative;
+  filter: blur(15px);
+  opacity: 0.6;
+  animation: floating 2600ms infinite linear;
+}
+
+#bottom {
+  background-color: #f43f5e; /* Rosa/Rojo */
+  left: 50px;
+  top: 0px;
+  width: 150px;
+  height: 150px;
+  animation-delay: -800ms;
+}
+
+#right {
+  background-color: #3b82f6;
+  left: 160px;
+  top: -80px;
+  width: 30px;
+  height: 30px;
+  animation-delay: -1800ms;
+}
+
+@keyframes floating {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* --- BOTÓN PARA VISITAR SITIO (SOLO PROYECTOS WEB) --- */
+.project-visit-btn {
+  display: block; /* Ocupa el ancho del contenedor */
+  margin-top: 15px;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #3b82f6, #f43f5e); /* Degradado Azul a Rosa */
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.1rem; /* Botón más grande */
+  padding: 12px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-visit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.5); /* Brillo al pasar el mouse */
+}
+
+/* --- BOTÓN "SABER MÁS" --- */
+.project-details-btn {
+  background: transparent;
+  border: 1px solid var(--secondary);
+  color: var(--secondary);
+  padding: 12px 20px; /* Botón más grande */
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 10px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.project-details-btn:hover {
+  background: var(--secondary);
+  color: white;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+
+/* --- VENTANA MODAL DE PROYECTOS --- */
+.project-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  background: #0f172a; /* Fondo oscuro */
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh; /* Altura máxima */
+  padding: 0; /* Quitamos padding del contenedor principal */
+  border-radius: 20px;
+  border: 2px solid var(--secondary);
+  z-index: 3000; /* Por encima de todo */
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+  overflow: hidden; /* Para recortar bordes */
+}
+
+.project-modal.active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.project-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 3rem;
+  cursor: pointer;
+  z-index: 10;
+  text-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* Contenedor interno con scroll */
+.modal-content-scroll {
+  overflow-y: auto;
+  max-height: 90vh;
+  padding: 30px;
+}
+
+/* --- ESTILOS DEL CARRUSEL --- */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 350px; /* Altura del carrusel */
+  background: #000;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  width: 100%; /* Asegura que ocupe el ancho del contenedor */
+  transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 100%;
+  object-fit: contain; /* Ajustar imagen sin recortar */
+  background: #1e293b;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+  border-radius: 5px;
+}
+
+.carousel-btn:hover {
+  background: rgba(59, 130, 246, 0.8);
+}
+
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+
+/* Botón de Pantalla Completa */
+.carousel-btn.fullscreen {
+  top: 20px;
+  right: 20px;
+  transform: none; /* Reseteamos el centrado vertical */
+  font-size: 1.5rem;
+  padding: 8px 12px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 8px;
+  line-height: 1;
+}
+
+.carousel-btn.fullscreen:hover {
+  background: var(--secondary);
+}
+
+/* Ajustes cuando está en modo Pantalla Completa */
+.carousel-container:fullscreen {
+  background: #000;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+}
+
+.carousel-indicators {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.indicator.active {
+  background: var(--secondary);
+  transform: scale(1.2);
+}
