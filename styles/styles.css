@@ -568,6 +568,40 @@ body {
     transform: translateX(-50%) rotate(180deg); /* Baja la palanca */
 }
 
+/* --- Sección QR --- */
+.qr-container {
+    display: inline-block; /* Para que el text-align:center del padre funcione */
+    margin-top: 30px; /* Más espacio superior */
+    padding: 25px;
+    background: rgba(15, 23, 42, 0.8); /* Fondo oscuro semitransparente */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7); /* Sombra más fuerte */
+    border: 2px solid var(--secondary); /* Borde de color secundario */
+    transition: all 0.3s ease;
+}
+
+.qr-container:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 0 25px 5px var(--secondary); /* Efecto de brillo al pasar el ratón */
+}
+
+.qr-container img {
+    display: block;
+    width: 250px;
+    height: 250px;
+    background-color: var(--white); /* Asegura que el fondo del QR sea blanco para legibilidad */
+    padding: 10px; /* Añade un padding blanco alrededor del QR */
+    border-radius: 15px; /* Redondea las esquinas de la imagen del QR con su padding */
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2); /* Sombra interna sutil */
+}
+
+/* Estilo para el icono del título de la sección QR */
+.section-title .mobile-icon {
+    font-size: 1.8em; /* Tamaño un poco más grande que el texto */
+    color: var(--secondary); /* Color secundario para resaltar */
+    line-height: 1; /* Asegura que no afecte la altura de la línea */
+}
+
 /* Footer */
 footer {
     background: var(--primary);
